@@ -1,6 +1,6 @@
 # Design
 
-Shows a druid's mana in a slim bar under the player frame while the frame's power bar is not mana.
+Shows a druid's mana as a thin line along the bottom of the power bar while that bar is not mana.
 
 ## Blizzard's form
 
@@ -14,10 +14,10 @@ Shows a druid's mana in a slim bar under the player frame while the frame's powe
 
 | Blizzard | This module | Measured | Approved | Return when |
 |---|---|---|---|---|
-| A 9-tall third bar in a taller frame | A 3-tall bar under the frame, no text | Mocks over Deck caps, cat and bear, 1280x800 | 2026-12-14, 2026-12-15 (`cairn:ptgn6`) | The owner asks for the full bar |
+| A 9-tall third bar in a taller frame | A 3-tall line inside the power bar's bottom, no text, frame unchanged | Mocks over Deck caps, cat and bear, 1280x800 | 2026-12-14, 2026-12-15 (`cairn:ptgn6`) | The owner asks for the full bar |
 
 ## To measure
 
-- The frame's border pieces the sliver's edge is cut from. The working build logs a `layout` line and one `atlas` line per atlas each session.
+- The line against the power bar's rounded mask and its numbers. The working build logs a `layout` line and one `atlas` line per atlas each session.
 - Rapid shifting in combat. No blocked-action message, the bar keeps up.
 - Frame time on the Deck.

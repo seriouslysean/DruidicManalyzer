@@ -3,9 +3,9 @@ local _, ns = ...
 local MANA = Enum.PowerType.Mana
 -- Blizzard's mana fill, the one its own third bar takes (Blizzard_UnitFrame/Mainline/AlternatePowerBarBase.lua:233).
 local FILL_ATLAS = "UI-HUD-UnitFrame-Player-PortraitOn-Bar-Mana"
--- Blizzard's third bar is 124x9, 2 below the 10-tall mana bar (Mainline/AlternatePowerBarBase.xml). This one is a third
--- as tall (docs/design.md, "Departs from Blizzard").
-local GAP, HEIGHT = 2, 3
+-- A thin line inside the bottom of the 10-tall power bar (Camelot/PlayerFrame.lua:94), in place of Blizzard's 9-tall third
+-- bar below it (Mainline/AlternatePowerBarBase.xml; docs/design.md, "Departs from Blizzard"). 3 is 2 px on the Deck caps.
+local HEIGHT = 3
 
 local bar
 
@@ -29,11 +29,12 @@ function ns.InitBar()
 	local _, class = UnitClass("player")
 	if class ~= "DRUID" then return end
 	local manaBar = PlayerFrame_GetManaBar()
-	-- A child of the player frame takes its Edit Mode size and hides with it; a plain frame, so it shows in combat.
-	bar = CreateFrame("StatusBar", nil, PlayerFrame)
+	-- A child of the power bar draws over its fill, takes the frame's Edit Mode size and hides with it. A plain frame, so it
+	-- shows in combat.
+	bar = CreateFrame("StatusBar", nil, manaBar)
 	bar:SetStatusBarTexture(FILL_ATLAS)
-	bar:SetPoint("TOPLEFT", manaBar, "BOTTOMLEFT", 0, -GAP)
-	bar:SetPoint("TOPRIGHT", manaBar, "BOTTOMRIGHT", 0, -GAP)
+	bar:SetPoint("BOTTOMLEFT", manaBar)
+	bar:SetPoint("BOTTOMRIGHT", manaBar)
 	bar:SetHeight(HEIGHT)
 	bar:Hide()
 	ns.bar = bar
