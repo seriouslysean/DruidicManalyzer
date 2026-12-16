@@ -8,9 +8,9 @@ function ns.InitSettings()
 	local toolkit = ns.toolkit
 	local module = toolkit:RegisterModule(addonName)
 	toolkit:BuildOptions(module, ns.db, {
-		{ heading = GENERAL, place = "features", rows = {
+		{ place = "lead", rows = {
 			{ kind = "checkbox", key = "enabled", label = L["Enable Druidic Manalyzer"], default = true,
-				tooltip = L["Turns Druidic Manalyzer on or off."], onChange = function() ns.UpdateBar() end },
+				tooltip = L["Turns Druidic Manalyzer on or off."], onChange = ns.UpdateLine },
 		} },
 	})
 	toolkit:RegisterCommands(module, ns.commands)

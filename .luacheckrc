@@ -6,8 +6,8 @@ globals = { "DruidicManalyzerDB", "SlashCmdList", "SLASH_BOLTGRIP1", "BINDING_HE
 max_line_length = false
 ignore = { "21./self", "212" }
 read_globals = {
-	"EventUtil", "GENERAL", "LibStub",
-	"Enum", "UnitPowerType", "UnitPower", "UnitPowerMax", "UnitClass", "CreateFrame", "PlayerFrame",
-	"PlayerFrame_GetManaBar", "UIParent", "C_Texture", "RunNextFrame", "InCombatLockdown",
+	"EventUtil", "LibStub",
+	"Enum", "UnitPowerType", "UnitPower", "UnitPowerMax", "UnitClass", "CreateFrame",
+	"PlayerFrame_GetManaBar", "UIParent", "RunNextFrame", "InCombatLockdown",
 }
 files["tests"] = { std = "+busted" }

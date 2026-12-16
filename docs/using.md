@@ -1,1 +1,0 @@
-# Using Druidic Manalyzer

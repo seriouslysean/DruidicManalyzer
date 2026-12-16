@@ -5,52 +5,41 @@ local toolkit = ns.toolkit
 
 --@debug@
 ns.module.state = function()
-	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.bar and ns.bar:IsShown()
+	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.line and ns.line:IsShown()
 end
 
--- The frame's art pieces and the live rects the sliver's border is cut to match; one record a session (rules.md,
--- "Working build"). Answers the open question in docs/design.md, "To measure".
-local ATLASES = { "UI-HUD-UnitFrame-Player-PortraitOn", "UI-HUD-UnitFrame-Player-PortraitOn-ClassResource",
-	"UI-HUD-UnitFrame-Player-PortraitOn-Bar-Mana" }
+-- question layout: does the line sit inside the power bar's rounded mask, and how far is it from the numbers' bottoms?
+-- question form: does the line show and hide with each shift, in and out of combat?
 
-local function Rect(frame)
-	if not frame then return "none" end
-	local left, bottom, width, height = frame:GetRect()
+local function Rect(region)
+	if not region then return "none" end
+	local left, bottom, width, height = region:GetRect()
 	if not left then return "unset" end
 	return ("%.1f,%.1f,%.1f,%.1f"):format(left, bottom, width, height)
 end
 
 local function LayoutRecord()
-	local container = PlayerFrame.PlayerFrameContainer
-	toolkit:Trace(ns.module, "layout", "frame", Rect(PlayerFrame), "frame_texture", Rect(container.FrameTexture),
-		"frame_atlas", container.FrameTexture:GetAtlas(), "mana_bar", Rect(PlayerFrame_GetManaBar()), "sliver", Rect(ns.bar),
-		"scale", PlayerFrame:GetEffectiveScale(), "ui_scale", (UIParent:GetEffectiveScale()))
-	for _, atlas in ipairs(ATLASES) do
-		local info = C_Texture.GetAtlasInfo(atlas)
-		if info then
-			toolkit:Trace(ns.module, "atlas", "name", atlas, "file", info.file or info.filename, "width", info.width,
-				"height", info.height, "left", info.leftTexCoord, "right", info.rightTexCoord, "top", info.topTexCoord,
-				"bottom", info.bottomTexCoord)
-		else
-			toolkit:Trace(ns.module, "atlas", "name", atlas, "missing", true)
-		end
+	local manaBar = PlayerFrame_GetManaBar()
+	toolkit:Trace(ns.module, "layout", "mana_bar", Rect(manaBar), "mask", Rect(manaBar.ManaBarMask), "line", Rect(ns.line),
+		"text", Rect(manaBar.ManaBarText), "left_text", Rect(manaBar.LeftText), "right_text", Rect(manaBar.RightText),
+		"scale", manaBar:GetEffectiveScale(), "ui_scale", (UIParent:GetEffectiveScale()))
+end
+
+-- The line's own event frame may run after this one, so its state is read a frame later.
+local recorded
+local function FormRecord()
+	local shown = ns.line:IsShown()
+	toolkit:Trace(ns.module, "form", "power_type", UnitPowerType("player"), "shown", shown, "combat", (InCombatLockdown()))
+	-- The first time the line shows, its rect is real. One layout record a session (rules.md, "Working build").
+	if shown and not recorded then
+		recorded = true
+		LayoutRecord()
 	end
 end
 
-local recorded
 local handlers = {
 	UNIT_DISPLAYPOWER = function(unit)
-		if unit ~= "player" then return end
-		toolkit:Trace(ns.module, "form", "power_type", UnitPowerType("player"), "shown", ns.bar and ns.bar:IsShown(),
-			"combat", (InCombatLockdown()))
-		-- The first time the sliver shows, its rect is real too.
-		if not recorded and ns.bar and ns.bar:IsShown() then
-			recorded = true
-			RunNextFrame(LayoutRecord)
-		end
-	end,
-	PLAYER_ENTERING_WORLD = function()
-		RunNextFrame(LayoutRecord)
+		if unit == "player" and ns.line then RunNextFrame(FormRecord) end
 	end,
 }
 
