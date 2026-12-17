@@ -17,7 +17,10 @@ Shows a druid's mana as a thin line along the bottom of the power bar while that
 |---|---|---|---|---|
 | A 9-tall third bar in a taller frame | A 3-tall line inside the power bar's bottom, no text, frame unchanged | Mocks over Deck caps, cat and bear, 1280x800, 1.60.1 (71427) | 2026-12-14, 2026-12-15 (`cairn:ptgn6`) | The owner asks for the full bar |
 
-## To measure
+## Measured
 
-- The line inside the rounded mask, under the numbers. The working build logs one `layout` line the first time the line shows. The numbers' rects are secret while they show a secret value (Deck, 2026-12-16), so a screenshot shows the numbers against the line.
-- Rapid shifting in combat. No blocked-action message, and the line keeps up. The working build logs a `form` line each shift.
+On the Deck, 1.60.1 (71427), 441221c, 2026-12-16.
+
+- The line is 124x3 on the bottom edge of the 124x10 power bar, inside its 128x16 mask.
+- It shows in bear and cat and hides in caster form, in and out of combat. No error and no blocked action.
+- CPU average 0.00 ms, peak 0.6 ms.
