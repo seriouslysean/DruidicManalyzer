@@ -19,5 +19,5 @@ Shows a druid's mana as a thin line along the bottom of the power bar while that
 
 ## To measure
 
-- The line inside the rounded mask, under the numbers. The working build logs one `layout` line the first time the line shows.
+- The line inside the rounded mask, under the numbers. The working build logs one `layout` line the first time the line shows. The numbers' rects are secret while they show a secret value (Deck, 2026-12-16), so a screenshot shows the numbers against the line.
 - Rapid shifting in combat. No blocked-action message, and the line keeps up. The working build logs a `form` line each shift.

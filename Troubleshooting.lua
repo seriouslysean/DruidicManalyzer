@@ -8,7 +8,7 @@ ns.module.state = function()
 	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.line and ns.line:IsShown()
 end
 
--- question layout: does the line sit inside the power bar's rounded mask, and how far is it from the numbers' bottoms?
+-- question layout: does the line sit inside the power bar's rounded mask?
 -- question form: does the line show and hide with each shift, in and out of combat?
 
 local function Rect(region)
@@ -21,7 +21,6 @@ end
 local function LayoutRecord()
 	local manaBar = PlayerFrame_GetManaBar()
 	toolkit:Trace(ns.module, "layout", "mana_bar", Rect(manaBar), "mask", Rect(manaBar.ManaBarMask), "line", Rect(ns.line),
-		"text", Rect(manaBar.ManaBarText), "left_text", Rect(manaBar.LeftText), "right_text", Rect(manaBar.RightText),
 		"scale", manaBar:GetEffectiveScale(), "ui_scale", (UIParent:GetEffectiveScale()))
 end
 
