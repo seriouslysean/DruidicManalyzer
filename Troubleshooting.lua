@@ -5,11 +5,12 @@ local toolkit = ns.toolkit
 
 --@debug@
 ns.module.state = function()
-	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.line and ns.line:IsShown()
+	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.line and ns.line:IsShown(),
+		"always_show", ns.db.alwaysShow
 end
 
 -- question layout: does the line sit inside the power bar's rounded mask?
--- question form: does the line show and hide with each shift, in and out of combat?
+-- question form: does the line show and hide with each shift, in and out of combat, and is mana secret to addon code?
 
 local function Rect(region)
 	if not region then return "none" end
@@ -28,7 +29,8 @@ end
 local recorded
 local function FormRecord()
 	local shown = ns.line:IsShown()
-	toolkit:Trace(ns.module, "form", "power_type", UnitPowerType("player"), "shown", shown, "combat", (InCombatLockdown()))
+	toolkit:Trace(ns.module, "form", "power_type", UnitPowerType("player"), "shown", shown, "combat", (InCombatLockdown()),
+		"mana_readable", (toolkit.Readable(UnitPower("player", Enum.PowerType.Mana))))
 	-- The first time the line shows, its rect is real. One layout record a session (rules.md, "Working build").
 	if shown and not recorded then
 		recorded = true

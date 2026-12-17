@@ -1,6 +1,6 @@
 # Design
 
-Shows a druid's mana as a thin line along the bottom of the power bar while that bar is not mana.
+Shows a druid's mana as a thin line along the bottom of the power bar while that bar is not mana. The line fades out near full mana unless Always Show is on.
 
 ## Blizzard's form
 
@@ -9,7 +9,7 @@ Shows a druid's mana as a thin line along the bottom of the power bar while that
 - The Personal Resource Display shows druid mana whenever the power bar is not mana (`Blizzard_PersonalResourceDisplay/Camelot/Blizzard_PersonalResourceDisplay.lua:19-21`). The line shows on the same test.
 - The fill is Blizzard's mana atlas, as its third bar sets it for mana (`AlternatePowerBarBase.lua:215-217`, `PowerBarColorUtil.lua:18`).
 - The line takes what the power bar's fill takes: its rounded mask and no pixel snapping (`Mainline/PlayerFrame.lua:46-49`). It sits on the bar's own level, as every bar inside it does (`Mainline/PlayerFrame.xml:246-248`), so the bar's numbers draw over it.
-- Mana is secret to addon code, so the fade is a Blizzard curve over `UnitPowerPercent` passed to `SetAlpha`, both taking secrets (`CurveConstants.lua`, `UnitDocumentation.lua`, `SimpleFrameAPIDocumentation.lua`).
+- Mana may be secret to addon code (`UnitPower`, `SecretWhenUnitPowerRestricted`), so the fade is a curve built with `C_CurveUtil` over `UnitPowerPercent` passed to `SetAlpha`, which takes secrets (`CurveConstants.lua`, `UnitDocumentation.lua`, `SimpleFrameAPIDocumentation.lua`).
 - Read at `forever` 28a0b3411 (1.60.1, build 71427).
 
 ## Departs from Blizzard
