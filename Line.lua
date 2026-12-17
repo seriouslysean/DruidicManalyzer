@@ -7,6 +7,13 @@ local FILL_ATLAS = "UI-HUD-UnitFrame-Player-PortraitOn-Bar-Mana"
 -- Inside the bottom of the 10-tall power bar (Blizzard_UnitFrame/Camelot/PlayerFrame.lua), in place of Blizzard's 9-tall
 -- third bar below it (docs/design.md, "Departs from Blizzard"). 3 is 2 px on the Deck caps.
 local HEIGHT = 3
+-- Mana is secret, so the line's fade comes from Blizzard's curve over the mana percent, never a read of it
+-- (Blizzard_SharedXMLBase/CurveConstants.lua). Solid to 95%, gone at full.
+local FADE = C_CurveUtil.CreateCurve()
+FADE:SetType(Enum.LuaCurveType.Linear)
+FADE:AddPoint(0, 1)
+FADE:AddPoint(0.95, 1)
+FADE:AddPoint(1, 0)
 
 local line
 
@@ -16,6 +23,7 @@ end
 
 local function UpdateValue()
 	line:SetValue(UnitPower("player", MANA))
+	line:SetAlpha(ns.db.alwaysShow and 1 or UnitPowerPercent("player", MANA, false, FADE))
 end
 
 local function UpdateMinMax()
@@ -58,7 +66,10 @@ function ns.InitLine()
 		PLAYER_ENTERING_WORLD = ns.UpdateLine,
 		UNIT_DISPLAYPOWER = ns.UpdateLine,
 		UNIT_MAXPOWER = function()
-			if line:IsShown() then UpdateMinMax() end
+			if line:IsShown() then
+				UpdateMinMax()
+				UpdateValue()
+			end
 		end,
 		UNIT_POWER_FREQUENT = function(_, powerToken)
 			if powerToken == "MANA" and line:IsShown() then UpdateValue() end

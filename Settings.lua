@@ -11,6 +11,8 @@ function ns.InitSettings()
 		{ place = "lead", rows = {
 			{ kind = "checkbox", key = "enabled", label = L["Enable Druidic Manalyzer"], default = true,
 				tooltip = L["Turns Druidic Manalyzer on or off."], onChange = ns.UpdateLine },
+			{ kind = "checkbox", key = "alwaysShow", label = L["Always Show"], default = false, under = "enabled",
+				tooltip = L["TODO the owner's words."], onChange = ns.UpdateLine },
 		} },
 	})
 	toolkit:RegisterCommands(module, ns.commands)
