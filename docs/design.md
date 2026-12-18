@@ -17,7 +17,7 @@ Shows a druid's mana as a thin line along the bottom of the power bar while that
 | Blizzard | This module | Measured | Approved | Return when |
 |---|---|---|---|---|
 | A 9-tall third bar in a taller frame | A 3-tall line inside the power bar's bottom, no text, frame unchanged | Mocks over Deck caps, cat and bear, 1280x800, 1.60.1 (71427) | 2026-12-14, 2026-12-15 (`cairn:ptgn6`) | The owner asks for the full bar |
-| The bar always shows | The line fades over the last 5% of mana and is gone at full. "Always Show" keeps it solid | Not yet | 2026-12-17 (`cairn:ptgn6`) | The owner asks |
+| The bar always shows | The line fades over the last 5% of mana and is gone at full. "Always Show" keeps it solid | Mac, 2026-12-18 (see Measured) | 2026-12-17 (`cairn:ptgn6`) | The owner asks |
 
 ## Measured
 
@@ -26,3 +26,10 @@ On the Deck, 1.60.1 (71427), 441221c, 2026-12-16.
 - The line is 124x3 on the bottom edge of the 124x10 power bar, inside its 128x16 mask.
 - It shows in bear and cat and hides in caster form, in and out of combat. No error and no blocked action.
 - CPU average 0.00 ms, peak 0.6 ms.
+
+On the Mac, 1.60.1 (71542), 7d71fa0, 2026-12-18, UI scale 0.6.
+
+- The line is 124x3 on the bar's bottom edge, inside its 128x16 mask.
+- It shows in cat and hides in caster form. No error and no blocked action.
+- The fade: solid at about 70% mana, gone at full mana (enlarged captures). The 95-100% ramp was not caught mid-way.
+- CPU peak 0.1 ms. Memory 146-154 KB.
