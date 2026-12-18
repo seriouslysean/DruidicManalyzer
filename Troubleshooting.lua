@@ -29,7 +29,10 @@ end
 local recorded
 local function FormRecord()
 	local shown = ns.line:IsShown()
-	toolkit:Trace(ns.module, "form", "power_type", UnitPowerType("player"), "shown", shown, "combat", (InCombatLockdown()),
+	-- power_type alone can't tell caster from travel, aquatic or moonkin (all mana); the form id names each, as
+	-- Blizzard_NewPlayerExperience/Blizzard_TutorialLogic.lua (CheckFormSpells) reads it.
+	toolkit:Trace(ns.module, "form", "form_id", (GetShapeshiftFormID()), "power_type", UnitPowerType("player"), "shown", shown,
+		"combat", (InCombatLockdown()),
 		"mana_readable", (toolkit.Readable(UnitPower("player", Enum.PowerType.Mana))))
 	-- The first time the line shows, its rect is real. One layout record a session (rules.md, "Working build").
 	if shown and not recorded then
