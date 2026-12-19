@@ -1,6 +1,6 @@
 # Druidic Manalyzer
 
-A WoW Forever addon. TODO: the owner's words.
+Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches it for you, so you know when you can shift out and heal.
 
 Client: WoW Forever 1.60.1 (Interface 16001). Blizzard's UI source for this client: [Gethe/wow-ui-source, `forever` branch](https://github.com/Gethe/wow-ui-source/tree/forever).
 

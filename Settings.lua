@@ -12,7 +12,7 @@ function ns.InitSettings()
 			{ kind = "checkbox", key = "enabled", label = L["Enable Druidic Manalyzer"], default = true,
 				tooltip = L["Turns Druidic Manalyzer on or off."], onChange = ns.UpdateLine },
 			{ kind = "checkbox", key = "alwaysShow", label = BATTLEFIELD_MINIMAP_SHOW_ALWAYS, default = false, under = "enabled",
-				tooltip = L["TODO the owner's words."], onChange = ns.UpdateLine },
+				tooltip = L["Always display your mana, even when it's full."], onChange = ns.UpdateLine },
 		} },
 	})
 	toolkit:RegisterCommands(module, ns.commands)

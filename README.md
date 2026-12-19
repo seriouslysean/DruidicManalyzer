@@ -1,10 +1,35 @@
 # Druidic Manalyzer
 
-A WoW Forever addon. TODO: the owner's words.
+[![CurseForge](https://img.shields.io/badge/CurseForge-Druidic%20Manalyzer-F16436?logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/druidic-manalyzer)
+[![Version](https://img.shields.io/github/v/tag/seriouslysean/DruidicManalyzer?label=version&sort=semver)](https://github.com/seriouslysean/DruidicManalyzer/releases)
+[![GitHub stars](https://img.shields.io/github/stars/seriouslysean/DruidicManalyzer?style=social)](https://github.com/seriouslysean/DruidicManalyzer)
 
-Part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).
+Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches it for you, so you know when you can shift out and heal.
+
+> The name's Jig Boltgrip! I make gadgets to make my life easier. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
+>
+> My buddy Corvus shifts into a cat, and his instincts take over. He's so focused on the hunt that he forgets about his mana, then wonders why he can't heal. One tiny sensor and some elbow grease later, his earring resonates louder as he spends mana. He stays on the hunt, and I keep smashing!
+
+## Features
+
+- Shows your mana along the bottom of your rage or energy bar.
+- Fades away when your mana is full.
+
+## Settings
+
+You'll find these under AddOns, in Jig Boltgrip's Toolkit.
+
+- **Enable Druidic Manalyzer**: turns it on or off.
+- **Always Show**: keeps your mana showing when it's full.
 
 ## Install
 
-No release yet.
+Get it from [CurseForge](https://www.curseforge.com/wow/addons/druidic-manalyzer), or download the latest [release](https://github.com/seriouslysean/DruidicManalyzer/releases) and put the `DruidicManalyzer` folder in the game's `Interface/AddOns` folder.
 
+## Bugs, Suggestions?
+
+Open an issue on [GitHub](https://github.com/seriouslysean/DruidicManalyzer/issues) and attach your log.
+
+`_forever_\WTF\Account\<account>\SavedVariables\DruidicManalyzer.lua`
+
+Part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).

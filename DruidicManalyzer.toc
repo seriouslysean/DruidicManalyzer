@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Druidic Manalyzer
-## Notes: TODO: the owner's words.
+## Notes: Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches it for you, so you know when you can shift out and heal.
 ## Category: Jig Boltgrip's Toolkit
 ## Author: Jig Boltgrip
 ## Version: @project-version@
