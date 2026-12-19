@@ -33,3 +33,15 @@ On the Mac, 1.60.1 (71542), 7d71fa0, 2026-12-18, UI scale 0.6.
 - It shows in cat and hides in caster form. No error and no blocked action.
 - The fade: solid at about 70% mana, gone at full mana (enlarged captures). The 95-100% ramp was not caught mid-way.
 - CPU peak 0.1 ms. Memory 146-154 KB.
+
+On the Deck, 1.60.1 (71542), 93f4066, 2026-12-18: about a minute in cat with the addon on, then with it off.
+
+| | On (20:05-20:07, cat, combat) | Off (20:08-20:12, cat) |
+|---|---|---|
+| Share of addon time, recent | 0.04% | 0.00% |
+| Frames over 1 ms | 0 | 0 |
+| Mana events delivered, per 10 s | 12-151 | 54-229 |
+
+- Peak since login stayed at 0.8 ms across both windows.
+- Mana events still reach the addon while it is off; the handler returns at once, and the cost reads 0.00%.
+- Form ids now name each form: cat (1), travel (3) and aquatic (4) all hide the line.
