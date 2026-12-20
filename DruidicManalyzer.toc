@@ -6,6 +6,7 @@
 ## Version: @project-version@
 ## X-License: GPL-3.0
 ## X-Website: https://github.com/seriouslysean/DruidicManalyzer
+## X-Curse-Project-ID: 1887959
 ## SavedVariables: DruidicManalyzerDB
 ## IconTexture: Interface\AddOns\DruidicManalyzer\Art\Icon
 ## AddonCompartmentFunc: JigBoltgripToolkit_OnAddonCompartmentClick
