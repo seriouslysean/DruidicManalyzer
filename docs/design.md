@@ -16,8 +16,8 @@ Shows a druid's mana as a thin line along the bottom of the power bar while that
 
 | Blizzard | This module | Measured | Approved | Return when |
 |---|---|---|---|---|
-| A 9-tall third bar in a taller frame | A 3-tall line inside the power bar's bottom, no text, frame unchanged | Mocks over Deck caps, cat and bear, 1280x800, 1.60.1 (71427) | 2026-12-14, 2026-12-15 (`cairn:ptgn6`) | The full bar with mana text is wanted |
-| The bar always shows | The line fades over the last 5% of mana and is gone at full. "Always Show" keeps it solid | Mac, 2026-12-18 (see Measured) | 2026-12-17 (`cairn:ptgn6`) | The fade is not wanted |
+| A 9-tall third bar in a taller frame | A 3-tall line inside the power bar's bottom, no text, frame unchanged | Mocks over Deck caps, cat and bear, 1280x800, 1.60.1 (71427) | 2026-12-14, 2026-12-15 | The full bar with mana text is wanted |
+| The bar always shows | The line fades over the last 5% of mana and is gone at full. "Always Show" keeps it solid | Mac, 2026-12-18 (see Measured) | 2026-12-17 | The fade is not wanted |
 
 ## Measured
 
