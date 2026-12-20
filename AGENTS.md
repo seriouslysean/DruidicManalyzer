@@ -64,3 +64,41 @@ Skills are in `~/Developer/JigBoltgripToolkit/.claude/skills/<name>/SKILL.md`.
   - Ask only what no file, log or test can answer.
   - Ask one question per run.
 - Load `client-audit` on every client update, and when Gethe's `forever` branch moves.
+
+## Rules
+
+- Show one thing, the druid's mana as a line along the bottom of the power bar, only while that bar is not mana.
+- Use Blizzard's own pieces: its mana atlas, the power bar's mask, enums and global strings.
+- Pass mana only to calls that take secrets (`SetValue`, `SetMinMaxValues`, a curve into `SetAlpha`). Never compare it.
+- Tell forms apart by power type and form ID, never by text.
+- Name no other addon as a source (toolkit decision 0086).
+- Keep it DRY and KISS.
+- Write docs and comments imperatively in one voice, with no attributions or quotes of who decided (toolkit decision 0081).
+- Globals: only those `.luacheckrc` lists.
+- Change `Libs/JigBoltgripToolkit` in the toolkit with a MINOR bump, then copy it here. Never edit these copies.
+
+## Layout
+
+- `Core.lua`: The module's record, saved data and start-up order
+- `Line.lua`: The mana line, its fade and its events
+- `Settings.lua`: The options page and the addon menu's functions
+- `Locales/enUS.lua`: Every player-facing string, English, through AceLocale-3.0
+- `Troubleshooting.lua`: The log's state line and its start
+- `Art/Icon.tga`: The TOC's `IconTexture`, for the AddOns list and the addon menu
+- `Libs/JigBoltgripToolkit`: The toolkit's core and `Work.lua`, loaded into this addon's namespace as `ns.toolkit`
+- `Libs/AceLocale-3.0`, `Libs/LibStub`: The libraries the toolkit and the locale load on
+
+## Docs
+
+- `README.md`: The player page. Its short line is also the TOC Notes and the CurseForge summary
+- `docs/design.md`: Blizzard's form, departures from Blizzard, and what was measured
+- `docs/data.md`: What is saved
+- `docs/voice.md`: The chat lines
+- `docs/dev.md`: Setup, checks, commands, working build
+- [Toolkit decisions](https://github.com/seriouslysean/JigBoltgripToolkit/blob/main/docs/decisions/README.md): Why, one file per decision
+
+## Checks
+
+- Run `scripts/check` before every commit. The pre-push hook and CI run the same.
+- Steps: Lua 5.1 syntax, ShellCheck and shfmt, well-formed XML, file modes, luacheck, conformance, and the release build.
+- How the line looks, taint and cost show only in the client.

@@ -38,7 +38,7 @@ end
 
 function ns.InitLine()
 	local _, class = UnitClass("player")
-	if class ~= "DRUID" then return end
+	if class ~= ns.module.class then return end
 	local manaBar = PlayerFrame_GetManaBar()
 	-- A child of the power bar takes the frame's Edit Mode size and hides with it.
 	line = CreateFrame("StatusBar", nil, manaBar)
@@ -48,7 +48,7 @@ function ns.InitLine()
 	line:SetStatusBarTexture(FILL_ATLAS)
 	local fill = line:GetStatusBarTexture()
 	fill:SetDrawLayer("ARTWORK", 1)
-	-- The power bar's fill takes these three (Mainline/PlayerFrame.lua, PlayerFrame_OnLoad): the rounded mask, and no pixel
+	-- The power bar's fill takes these three (Mainline/PlayerFrame.lua, PlayerFrame_OnLoadBase): the rounded mask, and no pixel
 	-- snapping, so the line keeps the fill's edges at any Edit Mode size.
 	fill:AddMaskTexture(manaBar.ManaBarMask)
 	fill:SetTexelSnappingBias(0)
@@ -66,5 +66,4 @@ function ns.InitLine()
 			if powerToken == "MANA" and line:IsShown() then UpdateMana() end
 		end,
 	}, { unit = { UNIT_DISPLAYPOWER = "player", UNIT_MAXPOWER = "player", UNIT_POWER_FREQUENT = "player" } })
-	ns.UpdateLine()
 end
