@@ -31,7 +31,7 @@ On the Mac, 1.60.1 (71542), 7d71fa0, 2026-12-18, UI scale 0.6.
 
 - The line is 124x3 on the bar's bottom edge, inside its 128x16 mask.
 - It shows in cat and hides in caster form. No error and no blocked action.
-- The fade: solid at about 70% mana, gone at full mana (enlarged captures). The 95-100% ramp was not caught mid-way.
+- The fade: solid at about 70% mana, gone at full mana (enlarged captures). The ramp was seen mid-way on the Deck, 2026-12-19 and 2026-12-20: the line grew fainter near full mana, then went.
 - CPU peak 0.1 ms. Memory 146-154 KB.
 
 On the Deck, 1.60.1 (71542), 93f4066, 2026-12-18: about a minute in cat with the addon on, then with it off.
