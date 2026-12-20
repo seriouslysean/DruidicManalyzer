@@ -46,3 +46,4 @@ On the Deck, 1.60.1 (71542), 93f4066, 2026-12-18: about a minute in cat with the
 - Mana events still reach the addon while it is off; the handler returns at once, and the cost reads 0.00%.
 - Form ids now name each form: cat (1) and bear (5) show the line; travel (3), aquatic (4) and caster hide it.
 - Later the same night (20:30-22:56), 58 shifts, bear and cat in and out of combat: every one showed or hid the line as expected. No error and no blocked action.
+- Mana is secret to addon code in every form and in and out of combat: every form line read `mana_readable=false`, 192 on the Deck and 23 on the Mac.
