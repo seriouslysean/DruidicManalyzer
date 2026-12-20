@@ -6,6 +6,18 @@
 
 Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches it for you, so you know when you can shift out and heal.
 
+![Your mana along the bottom of your energy and rage bars](docs/media/main.png)
+
+<details>
+<summary>More images</summary>
+
+![Cat form, with mana spent](docs/media/1-cat.png)
+![Cat form, in combat](docs/media/2-cat-combat.png)
+![Bear form, with mana spent](docs/media/3-bear.png)
+![Cat form, at full mana](docs/media/4-full.png)
+
+</details>
+
 > The name's Jig Boltgrip! I make gadgets to make my life easier. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
 >
 > My buddy Corvus shifts into a cat, and his instincts take over. He's so focused on the hunt that he forgets about his mana, then wonders why he can't heal. One tiny sensor and some elbow grease later, his earring resonates louder as he spends mana. He stays on the hunt, and I keep smashing!
