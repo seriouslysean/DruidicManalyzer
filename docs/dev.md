@@ -17,17 +17,12 @@ Each also works as `/boltgrip druidicmanalyzer <command>`.
 - `/druidicmanalyzer`: options.
 - `/druidicmanalyzer help`: every command.
 
-## Development commands
+## Log
 
-- `/druidicmanalyzer help` lists them in a checkout. A beta or release has none.
-- A beta or release writes the line's state into its log's state line.
-- `/boltgrip log` shows each addon's run.
-
-## Working build
-
-- Code between `--@debug@` and `--@end-debug@` runs in a checkout and in every beta and release (tester builds, toolkit `docs/rules.md`, "Tester build").
-- A tester build's log keeps only the lines the kit lists.
-- In a checkout, `lib:StartLog` also turns on the game's Lua errors and taint log as temporary values, and a chat line naming any blocked action.
+- Every build writes the log. The version says how much it keeps (toolkit `docs/rules.md`, "Working build").
+- The addon adds one thing to it, the line's state: on or off, power type, shown, Always Show.
+- `/boltgrip log` shows this session. `/boltgrip log all` adds the saved ones.
+- A checkout or test copy also turns on the game's Lua errors and taint log as temporary values, and prints any blocked action in chat.
 
 ## Release
 
