@@ -6,12 +6,17 @@ ns.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 -- is the one whose color the name takes in chat.
 ns.module = ns.toolkit:NewModule(addonName, "DRUID", "druidicmanalyzer")
 
--- Saved data is read here only, once the game has loaded it: the kit runs the migrations (one function per
--- schema step, in order) and fills the defaults.
+-- What the log's state line says, in every build.
+ns.module.state = function()
+	return "enabled", ns.db.enabled, "power_type", UnitPowerType("player"), "shown", ns.line and ns.line:IsShown(),
+		"always_show", ns.db.alwaysShow
+end
+
+-- Saved data is read here only, once the game has loaded it. InitSettings runs before anything reads an option, since the
+-- game saves a checkbox's default as its row is made.
 EventUtil.ContinueOnAddOnLoaded(addonName, function()
 	ns.db = ns.toolkit:LoadSaved(ns.module, addonName .. "DB", { schema = 1, migrations = {}, defaults = {} })
 	ns.InitSettings()
 	ns.InitLine()
-	-- Working builds only: the module's Troubleshooting.lua defines it inside its debug markers (docs/rules.md, "Working build").
-	if ns.StartWorkingLog then ns.StartWorkingLog() end
+	ns.toolkit:StartLog(ns.module, ns.db, {})
 end)
