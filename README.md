@@ -11,10 +11,10 @@ Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches 
 <details>
 <summary>More images</summary>
 
-![Cat form, with mana spent](docs/media/1-cat.png)
-![Cat form, in combat](docs/media/2-cat-combat.png)
-![Bear form, with mana spent](docs/media/3-bear.png)
-![Cat form, at full mana](docs/media/4-full.png)
+![Cat form, in combat](docs/media/1-cat-combat.png)
+![Bear form, with mana spent](docs/media/2-bear.png)
+![Cat form, out of combat](docs/media/3-cat.png)
+![Cat form, fading as your mana fills](docs/media/4-fade.png)
 
 </details>
 
