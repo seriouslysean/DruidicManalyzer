@@ -31,7 +31,7 @@ Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches 
 
 You'll find these under AddOns, in Jig Boltgrip's Toolkit.
 
-- **Enable Druidic Manalyzer** turns it on or off
+- **Enable Druidic Manalyzer** displays your mana on your rage or energy bar while shapeshifted
 - **Always Show** keeps your mana showing when it's full
 
 ## Install

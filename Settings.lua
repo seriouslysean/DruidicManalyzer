@@ -10,7 +10,7 @@ function ns.InitSettings()
 	toolkit:BuildOptions(module, ns.db, {
 		{ place = "lead", rows = {
 			{ kind = "checkbox", key = "enabled", label = L["Enable Druidic Manalyzer"], default = true,
-				tooltip = L["Turns Druidic Manalyzer on or off. Off hides the mana line."], onChange = ns.UpdateLine },
+				tooltip = L["Display your mana on your rage or energy bar while shapeshifted. Only works for druids."], onChange = ns.UpdateLine },
 			{ kind = "checkbox", key = "alwaysShow", label = BATTLEFIELD_MINIMAP_SHOW_ALWAYS, default = false, under = "enabled",
 				tooltip = L["Always display your mana, even when it's full."], onChange = ns.UpdateLine },
 		} },
