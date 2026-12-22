@@ -77,7 +77,7 @@ Skills are in the toolkit repository, cloned beside the module, at `.claude/skil
 
 - `Core.lua`: The module's record, the log's state line, saved data and start-up order
 - `Line.lua`: The mana line, its fade and its events
-- `Settings.lua`: The options page and the addon menu's functions
+- `Settings.lua`: The options page and the chat commands
 - `Locales/enUS.lua`: Every player-facing string, English, through AceLocale-3.0
 - `Art/Icon.tga`: The TOC's `IconTexture`, for the AddOns list and the addon menu
 - `Libs/JigBoltgripToolkit`: The toolkit's core and `Work.lua`, loaded into this addon's namespace as `ns.toolkit`
@@ -95,5 +95,5 @@ Skills are in the toolkit repository, cloned beside the module, at `.claude/skil
 ## Checks
 
 - Run `scripts/check` before every commit. The pre-push hook and CI run the same.
-- Steps: Lua 5.1 syntax, ShellCheck and shfmt, well-formed XML, file modes, luacheck, conformance, and the release build.
+- Steps: Lua 5.1 syntax, ShellCheck and shfmt, well-formed XML, file modes, luacheck, conformance as a working build, a beta and a release, and the specs (none yet).
 - How the line looks, taint and cost show only in the client.
