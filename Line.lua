@@ -18,12 +18,12 @@ FADE:AddPoint(1, 0)
 local line
 
 local function Wanted()
-	return ns.db.enabled and UnitPowerType("player") ~= MANA
+	return ns.options.enabled and UnitPowerType("player") ~= MANA
 end
 
 local function UpdateMana()
 	line:SetValue(UnitPower("player", MANA))
-	line:SetAlpha(ns.db.alwaysShow and 1 or UnitPowerPercent("player", MANA, false, FADE))
+	line:SetAlpha(ns.options.alwaysShow and 1 or UnitPowerPercent("player", MANA, false, FADE))
 end
 
 function ns.UpdateLine()

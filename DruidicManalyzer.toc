@@ -8,6 +8,7 @@
 ## X-Website: https://github.com/seriouslysean/DruidicManalyzer
 ## X-Curse-Project-ID: 1887959
 ## SavedVariables: DruidicManalyzerDB
+## SavedVariablesPerCharacter: DruidicManalyzerCharDB
 ## IconTexture: Interface\AddOns\DruidicManalyzer\Art\Icon
 ## AddonCompartmentFunc: JigBoltgripToolkit_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: JigBoltgripToolkit_OnAddonCompartmentEnter
