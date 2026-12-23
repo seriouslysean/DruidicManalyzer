@@ -7,7 +7,7 @@ ns.commands = {}
 function ns.InitSettings()
 	local toolkit = ns.toolkit
 	local module = toolkit:RegisterModule(addonName)
-	toolkit:BuildOptions(module, ns.db, {
+	toolkit:BuildOptions(module, ns.options, {
 		{ place = "lead", rows = {
 			{ kind = "checkbox", key = "enabled", label = L["Enable Druidic Manalyzer"], default = true,
 				tooltip = L["Display your mana on your rage or energy bar while shapeshifted. Only works for druids."], onChange = ns.UpdateLine },
