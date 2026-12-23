@@ -26,6 +26,19 @@ local function UpdateMana()
 	line:SetAlpha(ns.options.alwaysShow and 1 or UnitPowerPercent("player", MANA, false, FADE))
 end
 
+-- The mana itself is secret, so a line that faded at full mana still reads as shown; always_show says whether it can fade.
+-- Read a frame after the power event, when the form ID is the new form's (docs/design.md, "Measured").
+local logged
+local function LogChange()
+	local shown, power, always = line:IsShown(), UnitPowerType("player"), ns.options.alwaysShow
+	local why = shown and "bar_not_mana" or ns.options.enabled and "bar_is_mana" or "turned_off"
+	local state = ("%s %s %s"):format(why, tostring(power), tostring(always))
+	if state == logged then return end
+	logged = state
+	ns.module.log.beta("mana line", "shown", shown, "why", why, "form_id", (GetShapeshiftFormID()), "power_type", power,
+		"always_show", always)
+end
+
 function ns.UpdateLine()
 	if not line then return end
 	local wanted = Wanted()
@@ -34,6 +47,7 @@ function ns.UpdateLine()
 		UpdateMana()
 	end
 	line:SetShown(wanted)
+	if ns.module.log.BETA then RunNextFrame(LogChange) end
 end
 
 function ns.InitLine()

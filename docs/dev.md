@@ -20,7 +20,9 @@ Each also works as `/boltgrip druidicmanalyzer <command>`.
 ## Log
 
 - Every build writes the log. The version says how much it keeps (toolkit `docs/rules.md`, "Working build").
-- The addon adds one thing to it, the line's state: on or off, power type, shown, Always Show.
+- The addon adds the line's state in every build: on or off, power type, shown, Always Show.
+- A beta also writes `mana line` when the line shows or hides, or an option or the power type changes, with the form's ID. `why` is `turned_off`, `bar_is_mana` or `bar_not_mana`.
+- Mana is secret to addon code, so no line says that the mana line faded at full mana. `always_show=false` says that it can.
 - `/boltgrip log` shows this session. `/boltgrip log all` adds the saved ones.
 - A checkout or test copy also turns on the game's Lua errors and taint log as temporary values, and prints any blocked action in chat.
 
