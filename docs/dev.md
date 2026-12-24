@@ -3,7 +3,7 @@
 ## Setup
 
 - Copy a build into the game with `scripts/deploy-mac` or `scripts/deploy-deck`, never a link. `/reload` picks up a change.
-- Turn the hook on: `git config core.hooksPath .githooks`.
+- Turn on the pre-push hook once per clone with `git config core.hooksPath .githooks`, unless the machine's own pre-push hook already runs `scripts/check`.
 
 ## Checks
 
