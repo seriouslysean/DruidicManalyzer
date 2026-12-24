@@ -18,7 +18,7 @@ Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches 
 
 </details>
 
-> The name's Jig Boltgrip! I make gadgets to make my life easier. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
+> The name's Jig Boltgrip! When something bugs me, I make a gadget for it. Why, you ask? It's simple. I may be smart, but I'm a warrior at heart. Every second saved is another for smashing!
 >
 > My buddy Corvus shifts into a cat, and his instincts take over. He's so focused on the hunt that he forgets about his mana, then wonders why he can't heal. One tiny sensor and some elbow grease later, his earring resonates louder as he spends mana. He stays on the hunt, and I keep smashing!
 
