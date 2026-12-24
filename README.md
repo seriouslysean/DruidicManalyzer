@@ -26,6 +26,7 @@ Hard to keep an eye on your mana once you shapeshift? Druidic Manalyzer watches 
 
 - Shows your mana along the bottom of your rage or energy bar
 - Fades away when your mana is full
+- Works with a controller
 
 ## Settings
 

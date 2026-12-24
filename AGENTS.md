@@ -15,8 +15,11 @@ This is a module of Jig Boltgrip's Toolkit.
 
 Check.
 
-- Run `scripts/check` before every push, which runs everything CI runs.
-- Turn the hook on once per clone with `git config core.hooksPath .githooks`, and never skip it.
+- Run only the specs that cover your change while you work.
+- Leave `scripts/check`, which runs everything CI runs, to the push, whose hook runs it once.
+- Turn the hook on once per clone with `git config core.hooksPath .githooks`, unless the machine's own pre-push hook already runs `scripts/check`.
+- Never skip the hook.
+- Run `scripts/check` by hand only where no hook runs it.
 - Copy a build into the game with `scripts/deploy-deck` or `scripts/deploy-mac`, never a link.
 - Give a new script its bit with `git update-index --chmod=+x`.
 
@@ -94,6 +97,5 @@ Skills are in the toolkit repository, cloned beside the module, at `.claude/skil
 
 ## Checks
 
-- Run `scripts/check` before every commit. The pre-push hook and CI run the same.
-- Steps: Lua 5.1 syntax, ShellCheck and shfmt, well-formed XML, file modes, luacheck, conformance as a working build, a beta and a release, and the specs (none yet).
+- `scripts/check` steps: Lua 5.1 syntax, ShellCheck and shfmt, well-formed XML, file modes, luacheck, conformance as a working build, a beta and a release, and the specs (none yet).
 - How the line looks, taint and cost show only in the client.
