@@ -13,7 +13,7 @@
 ## Development commands
 
 - `/druidicmanalyzer help` lists them. Each also works as `/boltgrip druidicmanalyzer <command>`.
-- `/boltgrip log` shows this session, `/boltgrip log all` adds the saved ones, and `/boltgrip log clear` empties both but for this session's first line.
+- `/boltgrip log` shows this session, and `/boltgrip log all` adds the saved ones. `/boltgrip log clear` removes the saved sessions and keeps this session's first line. A working build then writes its `builds` line again.
 
 ## Log
 
