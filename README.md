@@ -46,4 +46,4 @@ Open an issue on [GitHub](https://github.com/seriouslysean/DruidicManalyzer/issu
 
 `_forever_\WTF\Account\<account>\SavedVariables\DruidicManalyzer.lua`
 
-Part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).
+Druidic Manalyzer is a World of Warcraft Forever addon for seeing your mana in cat and bear form, part of [Jig Boltgrip's Toolkit](https://github.com/seriouslysean/JigBoltgripToolkit).

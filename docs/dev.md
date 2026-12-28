@@ -3,11 +3,11 @@
 ## Setup
 
 - Copy a build into the game with `scripts/deploy-mac` or `scripts/deploy-deck`, never a link. `/reload` picks up a change.
-- Turn on the pre-push hook once per clone with `git config core.hooksPath .githooks`, unless the machine's own pre-push hook already runs `scripts/check`.
 
 ## Checks
 
-- `scripts/check` runs every check. `AGENTS.md` lists them.
+- `scripts/check` runs every check. `AGENTS.md` lists them. CI runs the same.
+- A pre-push hook in the machine's own git config runs it at each push. Run it by hand first where there is none.
 - There are no specs. How the line looks, taint and cost are untested outside the game.
 
 ## Development commands
