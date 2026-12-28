@@ -74,7 +74,6 @@ Skills are in the toolkit repository, cloned beside the module, at `.claude/skil
 - Keep it DRY and KISS.
 - Write docs and comments imperatively in one voice, with no attributions or quotes of who decided (toolkit decision 0081).
 - Globals: only those `.luacheckrc` lists.
-- Change `Libs/JigBoltgripToolkit` in the toolkit with a MINOR bump, then copy it here. Never edit these copies.
 
 ## Layout
 
